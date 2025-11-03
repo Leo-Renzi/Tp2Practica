@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="20"
-  DTS:VersionGUID="{153C0C2F-4B4D-49CD-94B5-456601063C35}">
+  DTS:VersionBuild="52"
+  DTS:VersionGUID="{9B98239B-0157-46DA-AAA2-54E79A9C01A8}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -22,7 +22,7 @@
       DTS:DTSID="{B624D90F-4B82-4ECE-870C-722573408F9D}"
       DTS:ObjectName="Administrador de conexiones de archivos planos">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[User::varFolderPath] +  @[User::varFileName]</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[$Project::FolderPath]+ @[User::CurrentFileName]</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -36,11 +36,10 @@
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x0009_"
-              DTS:MaximumWidth="50"
-              DTS:DataType="129"
+              DTS:DataType="4"
               DTS:TextQualified="True"
               DTS:ObjectName="AverageRate"
-              DTS:DTSID="{5ACB61FD-1F1A-4C3D-9BC2-3A0D50DC0DE7}"
+              DTS:DTSID="{B061371B-2607-4329-B82C-A9115B6944E3}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -49,24 +48,23 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="CurrencyID"
-              DTS:DTSID="{721C1469-31F3-4DD1-9CAC-643CB4F4D053}"
+              DTS:DTSID="{1EB5763D-578C-40B0-9A9E-524167E5BB4D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x0009_"
               DTS:DataType="133"
               DTS:TextQualified="True"
-              DTS:ObjectName="CurrencyDate"
-              DTS:DTSID="{F5DB9BDC-B279-4EF4-AF59-1496BCA11F99}"
+              DTS:ObjectName="CurrencyDate&#xA;"
+              DTS:DTSID="{EFDAF556-5585-4D68-BB71-E500A81BDC37}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x000D__x000A_"
-              DTS:MaximumWidth="50"
-              DTS:DataType="129"
+              DTS:DataType="4"
               DTS:TextQualified="True"
-              DTS:ObjectName="EndOfDayRate"
-              DTS:DTSID="{2492A30F-D1FA-4830-973F-17D5BBA5AD92}"
+              DTS:ObjectName="EndOfDayRate&#xA;&#xA;"
+              DTS:DTSID="{856EB146-9D8F-4B4A-A57A-36CF19F9FD6D}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -84,27 +82,194 @@
           DTS:ConnectionString="Data Source=DESKTOP-0SAQ8TQ\SQL2022;Initial Catalog=AdventureWorksDW2022;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package-{4F25777D-5446-412F-B661-544D67935F8D}DESKTOP-0SAQ8TQ\SQL2022.AdventureWorksDW2022;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Error Output]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{261C6636-97E5-41AA-9A5E-FFCE2BFB914B}"
+      DTS:ObjectName="Error Output">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="3082"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\usuario\Documents\3er Año\Introduccion Data Warehouse\Practica2\ErrorOutput.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AverageRate"
+              DTS:DTSID="{0C9FA093-9EC2-43FA-A241-5D136C695F1B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrencyID"
+              DTS:DTSID="{9EF8FFC7-1299-4827-AEA4-0AD29E4BAF89}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrencyDate"
+              DTS:DTSID="{F2396F41-5E5E-4447-B8B4-4B065BEC660D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndOfDayRate"
+              DTS:DTSID="{C1A5432F-161F-41AA-9AAF-8D4EA8CB588F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{3D256AF4-8DC6-4B2A-9594-CF942F4F116A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{F2E0C71E-D97C-4E56-A302-8DDA8A0D5067}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Error Output 2]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{347379FA-7A67-4838-8A02-93FFBAE8ADEB}"
+      DTS:ObjectName="Error Output 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="3082"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\usuario\Documents\3er Año\Introduccion Data Warehouse\Practica2\ErrorOutput2.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AverageRate"
+              DTS:DTSID="{E5795DAD-5271-4376-9578-4AEF09368D6E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrencyID"
+              DTS:DTSID="{5266884E-B820-4490-91A7-9FEF5A7DDF80}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrencyDate"
+              DTS:DTSID="{DBA74700-AE05-44A1-BD18-CD2A8A1623D8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndOfDayRate"
+              DTS:DTSID="{164DCE5E-D749-469D-B1FF-3B15610F127C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CurrencyKey"
+              DTS:DTSID="{95E5689F-19F0-472D-AFBC-3C47AD1436D6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorCode"
+              DTS:DTSID="{92226C90-B0CE-42D2-B897-A0C75A515F61}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ErrorColumn"
+              DTS:DTSID="{455AD7D1-44FB-44C7-BBAD-8EF4339F074E}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SSISLog.txt]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{D8292AF7-892E-4158-A5B5-5EF022CC1875}"
+      DTS:ObjectName="SSISLog.txt">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:FileUsageType="1"
+          DTS:ConnectionString="C:\Users\usuario\Documents\3er Año\Introduccion Data Warehouse\Practica2\SSISLog.txt" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="SSISLog.txt"
+      DTS:CreationName="Microsoft.LogProviderTextFile"
+      DTS:Description="Escribe entradas del registro sobre eventos en un archivo CSV"
+      DTS:DTSID="{87BC2F54-FCAB-4CB0-A5D7-0EEC4AF8D55E}"
+      DTS:ObjectName="SSIS log provider for Text files 1">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{0382FE9B-C913-402B-B4ED-B77986130251}"
+      DTS:DTSID="{E32E67D0-91A1-4B9E-9CC0-B8E54C55DCD1}"
       DTS:IncludeInDebugDump="2345"
       DTS:Namespace="User"
-      DTS:ObjectName="varFileName">
+      DTS:ObjectName="CurrentFileName">
       <DTS:VariableValue
         DTS:DataType="8">SampleCurrencyData.txt</DTS:VariableValue>
     </DTS:Variable>
-    <DTS:Variable
-      DTS:CreationName=""
-      DTS:DTSID="{0031C253-D632-4B0F-95A0-57EC14ACDB89}"
-      DTS:IncludeInDebugDump="2345"
-      DTS:Namespace="User"
-      DTS:ObjectName="varFolderPath">
-      <DTS:VariableValue
-        DTS:DataType="8">C:\Users\Usuario\Documents\3er Año\Introduccion Data Warehouse\Practica2\Creating a Simple ETL Package\Sample Data\</DTS:VariableValue>
-    </DTS:Variable>
   </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="2" />
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\Foreach File in Folder"
@@ -132,6 +297,9 @@
         </DTS:ObjectData>
       </DTS:ForEachEnumerator>
       <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="2" />
       <DTS:Executables>
         <DTS:Executable
           DTS:refId="Package\Foreach File in Folder\Extract Sample Currency Data"
@@ -143,10 +311,111 @@
           DTS:ObjectName="Extract Sample Currency Data"
           DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
           <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0"
+            DTS:LoggingMode="2" />
           <DTS:ObjectData>
             <pipeline
               version="1">
               <components>
+                <component
+                  refId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+                  description="Destino de OLE DB"
+                  name="Destino de OLE DB"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="Comando SQL para ejecutar."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Connections[OleDbConnection]"
+                      description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                      errorOrTruncationOperation="Insertar"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="Entrada de destino de OLE DB">
+                      <externalMetadataColumns
+                        isUsed="True" />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Salida de error de destino de OLE DB"
+                      synchronousInputId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
                 <component
                   refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data"
                   componentClassID="Microsoft.FlatFileSource"
@@ -180,12 +449,10 @@
                       <outputColumns>
                         <outputColumn
                           refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[AverageRate]"
-                          codePage="1252"
-                          dataType="str"
+                          dataType="r4"
                           errorOrTruncationOperation="Conversión"
                           errorRowDisposition="FailComponent"
                           externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[AverageRate]"
-                          length="50"
                           lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[AverageRate]"
                           name="AverageRate"
                           truncationRowDisposition="FailComponent">
@@ -222,13 +489,13 @@
                           </properties>
                         </outputColumn>
                         <outputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate]"
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate&#xA;]"
                           dataType="dbDate"
                           errorOrTruncationOperation="Conversión"
                           errorRowDisposition="FailComponent"
-                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[CurrencyDate]"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate]"
-                          name="CurrencyDate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[CurrencyDate&#xA;]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate&#xA;]"
+                          name="CurrencyDate&#xA;"
                           truncationRowDisposition="FailComponent">
                           <properties>
                             <property
@@ -242,15 +509,13 @@
                           </properties>
                         </outputColumn>
                         <outputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[EndOfDayRate]"
-                          codePage="1252"
-                          dataType="str"
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[EndOfDayRate&#xA;&#xA;]"
+                          dataType="r4"
                           errorOrTruncationOperation="Conversión"
                           errorRowDisposition="FailComponent"
-                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[EndOfDayRate]"
-                          length="50"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[EndOfDayRate]"
-                          name="EndOfDayRate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[EndOfDayRate&#xA;&#xA;]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[EndOfDayRate&#xA;&#xA;]"
+                          name="EndOfDayRate&#xA;&#xA;"
                           truncationRowDisposition="FailComponent">
                           <properties>
                             <property
@@ -268,9 +533,7 @@
                         isUsed="True">
                         <externalMetadataColumn
                           refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[AverageRate]"
-                          codePage="1252"
-                          dataType="str"
-                          length="50"
+                          dataType="r4"
                           name="AverageRate" />
                         <externalMetadataColumn
                           refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[CurrencyID]"
@@ -278,15 +541,13 @@
                           length="3"
                           name="CurrencyID" />
                         <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[CurrencyDate]"
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[CurrencyDate&#xA;]"
                           dataType="dbDate"
-                          name="CurrencyDate" />
+                          name="CurrencyDate&#xA;" />
                         <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[EndOfDayRate]"
-                          codePage="1252"
-                          dataType="str"
-                          length="50"
-                          name="EndOfDayRate" />
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].ExternalColumns[EndOfDayRate&#xA;&#xA;]"
+                          dataType="r4"
+                          name="EndOfDayRate&#xA;&#xA;" />
                       </externalMetadataColumns>
                     </output>
                     <output
@@ -317,6 +578,242 @@
                       <externalMetadataColumns />
                     </output>
                   </outputs>
+                </component>
+                <component
+                  refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows"
+                  componentClassID="Microsoft.FlatFileDestination"
+                  contactInfo="Destino de archivo plano;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+                  description="Destino de archivo plano"
+                  localeId="3082"
+                  name="Failed Rows"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Especifica si los datos sobrescriben el archivo de destino o se anexan al mismo."
+                      name="Overwrite">true</property>
+                    <property
+                      dataType="System.Null"
+                      description="Especifica el texto para escribir en el archivo de destino antes de escribir ningún dato."
+                      expressionType="Notify"
+                      name="Header" />
+                    <property
+                      dataType="System.Boolean"
+                      description="Cuando el calificador de texto está habilitado, especifica si este contendrá secuencias de escape o no en los datos escritos en el archivo de destino."
+                      name="EscapeQualifier">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Error Output]"
+                      connectionManagerRefId="Package.ConnectionManagers[Error Output]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano]"
+                      hasSideEffects="true"
+                      name="Entrada de destino de archivo plano">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].Columns[AverageRate]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="AverageRate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[AverageRate]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\146:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].Columns[CurrencyID]"
+                          cachedDataType="wstr"
+                          cachedLength="3"
+                          cachedName="CurrencyID"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyID]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\147:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].Columns[CurrencyDate]"
+                          cachedDataType="dbDate"
+                          cachedName="CurrencyDate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyDate]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\148:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].Columns[EndOfDayRate]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="EndOfDayRate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[EndOfDayRate]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\149:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].Columns[ErrorCode]"
+                          cachedDataType="i4"
+                          cachedName="ErrorCode"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorCode]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key.Outputs[Salida de error de búsqueda].Columns[ErrorCode]" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].Columns[ErrorColumn]"
+                          cachedDataType="i4"
+                          cachedName="ErrorColumn"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorColumn]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[AverageRate]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="AverageRate" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyID]"
+                          dataType="wstr"
+                          length="3"
+                          name="CurrencyID" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyDate]"
+                          dataType="dbDate"
+                          name="CurrencyDate" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[EndOfDayRate]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="EndOfDayRate" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorCode]"
+                          dataType="i4"
+                          name="ErrorCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorColumn]"
+                          dataType="i4"
+                          name="ErrorColumn" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                </component>
+                <component
+                  refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2"
+                  componentClassID="Microsoft.FlatFileDestination"
+                  contactInfo="Destino de archivo plano;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+                  description="Destino de archivo plano"
+                  localeId="3082"
+                  name="Failed Rows 2"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Especifica si los datos sobrescriben el archivo de destino o se anexan al mismo."
+                      name="Overwrite">true</property>
+                    <property
+                      dataType="System.Null"
+                      description="Especifica el texto para escribir en el archivo de destino antes de escribir ningún dato."
+                      expressionType="Notify"
+                      name="Header" />
+                    <property
+                      dataType="System.Boolean"
+                      description="Cuando el calificador de texto está habilitado, especifica si este contendrá secuencias de escape o no en los datos escritos en el archivo de destino."
+                      name="EscapeQualifier">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Error Output 2]"
+                      connectionManagerRefId="Package.ConnectionManagers[Error Output 2]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano]"
+                      hasSideEffects="true"
+                      name="Entrada de destino de archivo plano">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[AverageRate]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="AverageRate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[AverageRate]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\146:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[CurrencyID]"
+                          cachedDataType="wstr"
+                          cachedLength="3"
+                          cachedName="CurrencyID"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyID]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\147:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[CurrencyDate]"
+                          cachedDataType="dbDate"
+                          cachedName="CurrencyDate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyDate]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\148:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[EndOfDayRate]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="EndOfDayRate"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[EndOfDayRate]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\149:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[CurrencyKey]"
+                          cachedDataType="i4"
+                          cachedName="CurrencyKey"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyKey]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key.Outputs[Salida de entradas coincidentes de búsqueda].Columns[CurrencyKey]" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[ErrorCode]"
+                          cachedDataType="i4"
+                          cachedName="ErrorCode"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorCode]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\113:invalid" />
+                        <inputColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].Columns[ErrorColumn]"
+                          cachedDataType="i4"
+                          cachedName="ErrorColumn"
+                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorColumn]"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\114:invalid" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[AverageRate]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="AverageRate" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyID]"
+                          dataType="wstr"
+                          length="3"
+                          name="CurrencyID" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyDate]"
+                          dataType="dbDate"
+                          name="CurrencyDate" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[EndOfDayRate]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="EndOfDayRate" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[CurrencyKey]"
+                          dataType="i4"
+                          name="CurrencyKey" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorCode]"
+                          dataType="i4"
+                          name="ErrorCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2.Inputs[Entrada de destino de archivo plano].ExternalColumns[ErrorColumn]"
+                          dataType="i4"
+                          name="ErrorColumn" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
                 </component>
                 <component
                   refId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key"
@@ -534,7 +1031,8 @@ where [refTable].[FullDateAlternateKey] = ?</property>
                       containsID="true"
                       dataType="System.String"
                       description="Especifica la lista de identificadores de linaje que están asignados a los parámetros que usa la instrucción SQL de la propiedad SQLCommand. Las entradas de la lista están separadas por puntos y comas."
-                      name="ParameterMap">#{Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate]};</property>
+                      name="ParameterMap">#{Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate
+]};</property>
                     <property
                       dataType="System.Int32"
                       description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -558,10 +1056,10 @@ where [refTable].[FullDateAlternateKey] = ?</property>
                       name="Entrada de búsqueda">
                       <inputColumns>
                         <inputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Date Key.Inputs[Entrada de búsqueda].Columns[CurrencyDate]"
+                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Date Key.Inputs[Entrada de búsqueda].Columns[CurrencyDate&#xA;]"
                           cachedDataType="dbDate"
-                          cachedName="CurrencyDate"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate]">
+                          cachedName="CurrencyDate&#xA;"
+                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[CurrencyDate&#xA;]">
                           <properties>
                             <property
                               dataType="System.String"
@@ -635,157 +1133,6 @@ where [refTable].[FullDateAlternateKey] = ?</property>
                     </output>
                   </outputs>
                 </component>
-                <component
-                  refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination"
-                  componentClassID="Microsoft.OLEDBDestination"
-                  contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
-                  description="Destino de OLE DB"
-                  name="Sample OLE DB Destination"
-                  usesDispositions="true"
-                  version="4">
-                  <properties>
-                    <property
-                      dataType="System.Int32"
-                      description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
-                      name="CommandTimeout">0</property>
-                    <property
-                      dataType="System.String"
-                      description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
-                      name="OpenRowset">[dbo].[FactCurrencyRate]</property>
-                    <property
-                      dataType="System.String"
-                      description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
-                      name="OpenRowsetVariable"></property>
-                    <property
-                      dataType="System.String"
-                      description="Comando SQL para ejecutar."
-                      name="SqlCommand"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
-                    <property
-                      dataType="System.Int32"
-                      description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
-                      name="DefaultCodePage">1252</property>
-                    <property
-                      dataType="System.Boolean"
-                      description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
-                      name="AlwaysUseDefaultCodePage">false</property>
-                    <property
-                      dataType="System.Int32"
-                      description="Especifica el modo utilizado para obtener acceso a la base de datos."
-                      name="AccessMode"
-                      typeConverter="AccessMode">3</property>
-                    <property
-                      dataType="System.Boolean"
-                      description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
-                      name="FastLoadKeepIdentity">false</property>
-                    <property
-                      dataType="System.Boolean"
-                      description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
-                      name="FastLoadKeepNulls">false</property>
-                    <property
-                      dataType="System.String"
-                      description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
-                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
-                    <property
-                      dataType="System.Int32"
-                      description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
-                      name="FastLoadMaxInsertCommitSize">2147483647</property>
-                  </properties>
-                  <connections>
-                    <connection
-                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Connections[OleDbConnection]"
-                      connectionManagerID="Package.ConnectionManagers[DESKTOP-0SAQ8TQ\SQL2022.AdventureWorksDW2022]"
-                      connectionManagerRefId="Package.ConnectionManagers[DESKTOP-0SAQ8TQ\SQL2022.AdventureWorksDW2022]"
-                      description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
-                      name="OleDbConnection" />
-                  </connections>
-                  <inputs>
-                    <input
-                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB]"
-                      errorOrTruncationOperation="Insertar"
-                      errorRowDisposition="IgnoreFailure"
-                      hasSideEffects="true"
-                      name="Entrada de destino de OLE DB">
-                      <inputColumns>
-                        <inputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].Columns[AverageRate]"
-                          cachedCodepage="1252"
-                          cachedDataType="str"
-                          cachedLength="50"
-                          cachedName="AverageRate"
-                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[AverageRate]"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[AverageRate]" />
-                        <inputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].Columns[EndOfDayRate]"
-                          cachedCodepage="1252"
-                          cachedDataType="str"
-                          cachedLength="50"
-                          cachedName="EndOfDayRate"
-                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[EndOfDayRate]"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data.Outputs[Salida de origen de archivo plano].Columns[EndOfDayRate]" />
-                        <inputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].Columns[CurrencyKey]"
-                          cachedDataType="i4"
-                          cachedName="CurrencyKey"
-                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[CurrencyKey]"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key.Outputs[Salida de entradas coincidentes de búsqueda].Columns[CurrencyKey]" />
-                        <inputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].Columns[DateKey]"
-                          cachedDataType="i4"
-                          cachedName="DateKey"
-                          externalMetadataColumnId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[DateKey]"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Date Key.Outputs[Salida de entradas coincidentes de búsqueda].Columns[DateKey]" />
-                      </inputColumns>
-                      <externalMetadataColumns
-                        isUsed="True">
-                        <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[CurrencyKey]"
-                          dataType="i4"
-                          name="CurrencyKey" />
-                        <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[DateKey]"
-                          dataType="i4"
-                          name="DateKey" />
-                        <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[AverageRate]"
-                          dataType="r8"
-                          name="AverageRate" />
-                        <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[EndOfDayRate]"
-                          dataType="r8"
-                          name="EndOfDayRate" />
-                        <externalMetadataColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB].ExternalColumns[Date]"
-                          dataType="dbTimeStamp"
-                          name="Date" />
-                      </externalMetadataColumns>
-                    </input>
-                  </inputs>
-                  <outputs>
-                    <output
-                      refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Outputs[Salida de error de destino de OLE DB]"
-                      exclusionGroup="1"
-                      isErrorOut="true"
-                      name="Salida de error de destino de OLE DB"
-                      synchronousInputId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB]">
-                      <outputColumns>
-                        <outputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
-                          dataType="i4"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
-                          name="ErrorCode"
-                          specialFlags="1" />
-                        <outputColumn
-                          refId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
-                          dataType="i4"
-                          lineageId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
-                          name="ErrorColumn"
-                          specialFlags="2" />
-                      </outputColumns>
-                      <externalMetadataColumns />
-                    </output>
-                  </outputs>
-                </component>
               </components>
               <paths>
                 <path
@@ -795,7 +1142,7 @@ where [refTable].[FullDateAlternateKey] = ?</property>
                   startId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key.Outputs[Salida de entradas coincidentes de búsqueda]" />
                 <path
                   refId="Package\Foreach File in Folder\Extract Sample Currency Data.Paths[Salida de entradas coincidentes de búsqueda1]"
-                  endId="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination.Inputs[Entrada de destino de OLE DB]"
+                  endId="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
                   name="Salida de entradas coincidentes de búsqueda"
                   startId="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Date Key.Outputs[Salida de entradas coincidentes de búsqueda]" />
                 <path
@@ -811,10 +1158,10 @@ where [refTable].[FullDateAlternateKey] = ?</property>
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
-          DTS:DTSID="{48B316D7-AB98-494F-9C00-767E2E9294CF}"
-          DTS:ObjectName="{48B316D7-AB98-494F-9C00-767E2E9294CF}"
+          DTS:DTSID="{8C5A0645-15A5-4264-BD70-06FF4789D67B}"
+          DTS:ObjectName="{8C5A0645-15A5-4264-BD70-06FF4789D67B}"
           DTS:ValueIndex="0"
-          DTS:VariableName="User::varFileName" />
+          DTS:VariableName="User::CurrentFileName" />
       </DTS:ForEachVariableMappings>
     </DTS:Executable>
   </DTS:Executables>
@@ -830,13 +1177,6 @@ where [refTable].[FullDateAlternateKey] = ?</property>
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <AnnotationLayout
-          Text="  Este paquete extrae datos de cotizaciones de moneda&#xA;  desde un archivo plano y los carga en FactCurrencyRate"
-          ParentId="Package"
-          FontInfo="{assembly:Null}"
-          Size="329.6,60"
-          Id="a81c9230-84cd-405e-a6f9-60aa062680bc"
-          TopLeft="0.833333287802049,102.266665955517" />
         <NodeLayout
           Size="218.4,41.6"
           Id="Package\Foreach File in Folder\Extract Sample Currency Data"
@@ -848,6 +1188,13 @@ where [refTable].[FullDateAlternateKey] = ?</property>
           Size="228.8,148.8"
           Id="Package\Foreach File in Folder"
           TopLeft="343.333314574428,53.7333329596784" />
+        <AnnotationLayout
+          Text="  Este paquete extrae datos de cotizaciones de moneda&#xA;  desde un archivo plano y los carga en FactCurrencyRate"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="329.6,56"
+          Id="a81c9230-84cd-405e-a6f9-60aa062680bc"
+          TopLeft="7.49999959021821,101.399999294877" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -855,41 +1202,41 @@ where [refTable].[FullDateAlternateKey] = ?</property>
     design-time-name="Package\Foreach File in Folder\Extract Sample Currency Data">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="218.4,41.6"
-          Id="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data"
-          TopLeft="444.999993368983,29.9999995529652" />
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="178.4,41.6"
           Id="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Currency Key"
-          TopLeft="122.999998167157,137.99999794364" />
+          TopLeft="97.0740736577612,237.525923245468" />
+        <NodeLayout
+          Size="218.4,41.6"
+          Id="Package\Foreach File in Folder\Extract Sample Currency Data\Extract Sample Currency Data"
+          TopLeft="530.185173899855,135.25925805554" />
         <EdgeLayout
           Id="Package\Foreach File in Folder\Extract Sample Currency Data.Paths[Salida de origen de archivo plano]"
-          TopLeft="554.199993368983,71.5999995529652">
+          TopLeft="639.385173899855,176.85925805554">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-341.999995201826,66.3999983906745"
+              EndConnector="-453.111100242094,60.6666651899286"
               Start="0,0"
-              End="-341.999995201826,58.8999983906745">
+              End="-453.111100242094,53.1666651899286">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.1999991953373" />
+                    End="0,26.3333325949643" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,29.1999991953373"
-                    Point2="0,33.1999991953373"
-                    Point3="-4,33.1999991953373" />
+                    Point1="0,26.3333325949643"
+                    Point2="0,30.3333325949643"
+                    Point3="-4,30.3333325949643" />
                   <mssgle:LineSegment
-                    End="-337.999995201826,33.1999991953373" />
+                    End="-449.111100242094,30.3333325949643" />
                   <mssgle:CubicBezierSegment
-                    Point1="-337.999995201826,33.1999991953373"
-                    Point2="-341.999995201826,33.1999991953373"
-                    Point3="-341.999995201826,37.1999991953373" />
+                    Point1="-449.111100242094,30.3333325949643"
+                    Point2="-453.111100242094,30.3333325949643"
+                    Point3="-453.111100242094,34.3333325949643" />
                   <mssgle:LineSegment
-                    End="-341.999995201826,58.8999983906745" />
+                    End="-453.111100242094,53.1666651899286" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -901,71 +1248,79 @@ where [refTable].[FullDateAlternateKey] = ?</property>
         <NodeLayout
           Size="157.6,41.6"
           Id="Package\Foreach File in Folder\Extract Sample Currency Data\Lookup Date Key"
-          TopLeft="126.999998107552,290.999995663762" />
+          TopLeft="108.333327414261,376.740738584524" />
         <EdgeLayout
           Id="Package\Foreach File in Folder\Extract Sample Currency Data.Paths[Salida de entradas coincidentes de búsqueda]"
-          TopLeft="208.999998137355,179.59999794364">
+          TopLeft="186.703700536011,279.125923245468">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,111.399997720123"
+              EndConnector="0,97.6148153390558"
               Start="0,0"
-              End="0,103.899997720123">
+              End="0,90.1148153390558">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,103.899997720123" />
+                    End="0,90.1148153390558" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-99.8190234375,45.8523426100613,199.638046875,12.1953125"
+              BoundingBox="-99.8190234375,38.9597514195279,199.638046875,12.1953125"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="209.6,41.6"
-          Id="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination"
-          TopLeft="635.999990522861,386.599994382262" />
+          Size="168.8,41.6"
+          Id="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB"
+          TopLeft="414.814792150334,474.592589706477" />
         <EdgeLayout
           Id="Package\Foreach File in Folder\Extract Sample Currency Data.Paths[Salida de entradas coincidentes de búsqueda1]"
-          TopLeft="205.799998107552,332.599995663762">
+          TopLeft="187.133327414261,418.340738584524">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="534.999992415309,53.9999987185001"
+              EndConnector="312.081464736072,56.2518511219526"
               Start="0,0"
-              End="534.999992415309,46.4999987185001">
+              End="312.081464736072,48.7518511219526">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.9999993592501" />
+                    End="0,24.1259255609763" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,22.9999993592501"
-                    Point2="0,26.9999993592501"
-                    Point3="4,26.9999993592501" />
+                    Point1="0,24.1259255609763"
+                    Point2="0,28.1259255609763"
+                    Point3="4,28.1259255609763" />
                   <mssgle:LineSegment
-                    End="530.999992415309,26.9999993592501" />
+                    End="308.081464736072,28.1259255609763" />
                   <mssgle:CubicBezierSegment
-                    Point1="530.999992415309,26.9999993592501"
-                    Point2="534.999992415309,26.9999993592501"
-                    Point3="534.999992415309,30.9999993592501" />
+                    Point1="308.081464736072,28.1259255609763"
+                    Point2="312.081464736072,28.1259255609763"
+                    Point3="312.081464736072,32.1259255609763" />
                   <mssgle:LineSegment
-                    End="534.999992415309,46.4999987185001" />
+                    End="312.081464736072,48.7518511219526" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="167.680972770155,31.9999993592501,199.638046875,12.1953125"
+              BoundingBox="18.6031880089757,-18.1953125,199.638046875,12.1953125"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="136,41.6"
+          Id="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows"
+          TopLeft="579.629597960064,269.555554089061" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\Foreach File in Folder\Extract Sample Currency Data\Failed Rows 2"
+          TopLeft="589.814782588755,373.555553365858" />
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
@@ -1016,7 +1371,7 @@ where [refTable].[FullDateAlternateKey] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Foreach File in Folder\Extract Sample Currency Data\Sample OLE DB Destination">
+    design-time-name="Package\Foreach File in Folder\Extract Sample Currency Data\Destino de OLE DB">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
